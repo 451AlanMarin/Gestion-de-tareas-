@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | {{ g.user.username }}{% endblock %}
+
+{% block content %}
+<h1 class="mb-4 text-warning">Mi Panel de Tareas</h1>
+
+<p class="d-grid gap-2 d-md-flex justify-content-md-end">
+    <a href="{{ url_for('create_task') }}" class="btn btn-warning btn-lg shadow-sm text-dark">✨ Crear Nueva Tarea</a>
+</p>
+
+{% if tasks %}
+    <ul class="list-group shadow">
+    {% for task in tasks %}
+        <li class="list-group-item d-flex justify-content-between align-items-center bg-dark text-white p-3 border-secondary">
+            <div class="flex-grow-1">
+                <h5 class="mb-1 {% if task.completed %}text-decoration-line-through text-success{% else %}text-light{% endif %}">{{ task.title }}</h5>
+                <p class="mb-1 text-light opacity-75">{{ task.description or 'Sin descripción' }}</p>
+            </div>
+            <div class="btn-group" role="group">
+                <form action="{{ url_for('toggle_task', task_id=task.id) }}" method="post" style="display:inline;">
+                    <button type="submit" class="btn btn-sm {% if task.completed %}btn-secondary{% else %}btn-success{% endif %} me-2" 
+                            title="{% if task.completed %}Marcar Pendiente{% else %}Marcar Completada{% endif %}">
+                        {% if task.completed %}Undo 🔄{% else %}Hecho ✅{% endif %}
+                    </button>
+                </form>
+                
+                <a href="{{ url_for('edit_task', task_id=task.id) }}" class="btn btn-sm btn-info me-2" title="Editar">✏️ Editar</a>
+                
+                <form action="{{ url_for('delete_task', task_id=task.id) }}" method="post" style="display:inline;" onsubmit="return confirm('¿Estás seguro de que quieres eliminar la tarea: {{ task.title }}?');">
+                    <button type="submit" class="btn btn-sm btn-danger" title="Eliminar">🗑️</button>
+                </form>
+            </div>
+        </li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <div class="alert alert-warning bg-dark text-white border-warning shadow-lg">Aún no has creado ninguna tarea. ¡Usa el botón "Crear Nueva Tarea" para empezar!</div>
+{% endif %}
+
+{% endblock %}

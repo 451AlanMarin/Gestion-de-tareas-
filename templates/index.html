@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4 text-success">Explora Tareas Recientes de la Comunidad</h2>
+
+{% if tasks %}
+    <div class="row">
+    {% for task in tasks %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 bg-secondary text-white {% if task.completed %}border-success shadow-lg{% else %}border-info shadow{% endif %}">
+                <div class="card-body">
+                    <h5 class="card-title {% if task.completed %}text-decoration-line-through text-success{% else %}text-light{% endif %}">{{ task.title }}</h5>
+                    <p class="card-text text-light opacity-75">{{ task.description or 'Sin descripción' }}</p>
+                </div>
+                <div class="card-footer bg-dark d-flex justify-content-between align-items-center border-top border-info">
+                    <small class="text-warning">Por: **{{ task.author }}**</small>
+                    {% if task.completed %}
+                        <span class="badge bg-success">Completada ✅</span>
+                    {% else %}
+                        <span class="badge bg-danger text-white">Pendiente 🕒</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-info bg-dark text-white border-info shadow">No hay tareas públicas creadas todavía. ¡Sé el primero en crear una!</div>
+{% endif %}
+
+<div class="p-5 mt-5 bg-dark rounded-3 border border-success shadow-lg">
+    <div class="container-fluid py-5">
+        <h1 class="display-5 fw-bold text-info">Listado de Tareas</h1>
+        <p class="col-md-8 fs-4 text-light">Registra una cuenta o inicia sesión para acceder a tu panel personal. Aquí podrás crear, gestionar y completar todas tus tareas con facilidad.</p>
+    </div>
+</div>
+
+{% endblock %}

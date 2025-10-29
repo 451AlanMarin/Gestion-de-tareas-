@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Inicio de Sesión{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card bg-dark text-white shadow border border-warning">
+            <div class="card-header bg-warning text-dark">
+                <h2 class="mb-0">Iniciar Sesión</h2>
+            </div>
+            <div class="card-body">
+    <form method="post">
+        <div class="mb-3">
+            <label for="username" class="form-label">Nombre de Usuario</label>
+            <input type="text" class="form-control bg-secondary text-white border-info" id="username" name="username" required>
+        </div>
+        <div class="mb-3">
+            <label for="password" class="form-label">Contraseña</label>
+            <input type="password" class="form-control bg-secondary text-white border-info" id="password" name="password" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg w-100 text-white">Iniciar Sesión</button>
+    </form>
+</div>
+            <div class="card-footer text-center border-top border-warning">
+                <p class="mb-0">¿No tienes cuenta? <a href="{{ url_for('register') }}" class="text-success">Regístrate aquí</a>.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
